@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lalita Maa Communication</title>
+
+<!-- Firebase CDN -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+
+<style>
+body {font-family: Arial; margin:0; padding:0; background:#eef2f7;}
+header {background:#007bff; color:white; padding:20px; text-align:center;}
+section {padding:20px;}
+.card {background:white; padding:20px; margin:15px 0; border-radius:10px;}
+input, select {width:100%; padding:10px; margin:8px 0;}
+button {padding:10px; background:green; color:white; border:none;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Lalita Maa Communication</h1>
+</header>
+
+<section>
+<div class="card">
+<h2>Online Apply Form</h2>
+<form onsubmit="submitForm(event)">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="text" id="mobile" placeholder="Mobile Number" required>
+<select id="service" required>
+<option value="">Select Service</option>
+<option>PAN Card</option>
+<option>Aadhaar Update</option>
+<option>Income Certificate</option>
+<option>Caste Certificate</option>
+</select>
+<input type="text" id="address" placeholder="Address" required>
+<button type="submit">Submit</button>
+</form>
+<p id="msg"></p>
+</div>
+</section>
+
+<script>
+// 🔥 STEP 1: Firebase Config (yahan apna config daalna hai)
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "XXXX",
+  appId: "XXXX"
+};
+
+// Initialize Firebase
+const app = firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// Submit Function
+function submitForm(e){
+ e.preventDefault();
+
+ const name = document.getElementById('name').value;
+ const mobile = document.getElementById('mobile').value;
+ const service = document.getElementById('service').value;
+ const address = document.getElementById('address').value;
+
+ db.collection("customers").add({
+   name: name,
+   mobile: mobile,
+   service: service,
+   address: address,
+   date: new Date()
+ })
+ .then(()=>{
+   document.getElementById('msg').innerText = "✅ Data Saved Successfully";
+   document.querySelector("form").reset();
+ })
+ .catch((error)=>{
+   document.getElementById('msg').innerText = "❌ Error: " + error;
+ });
+}
+</script>
+
+</body>
+</html>
